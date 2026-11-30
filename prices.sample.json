@@ -1,0 +1,10 @@
+{
+  "qwikcare.starter": 25000,
+  "qwikcare.business": { "price": 60000, "unit": "/ month" },
+  "surdrive.starter": 20000,
+  "surdrive.business": { "price": 50000, "unit": "/ month" },
+  "myhoneytreat.starter": 75000,
+  "myhoneytreat.business": { "price": 150000, "unit": "/ month" },
+  "aremu.starter": 15000,
+  "aremu.business": { "price": 40000, "unit": "/ month" }
+}
