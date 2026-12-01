@@ -75,7 +75,7 @@ Set `whatsappNumber` (international format, digits only, e.g. `2348012345678`) a
 
 | Where | What |
 |---|---|
-| Footer (all pages), About and Contact | Lekki office street address: `[No. & street]` |
+| Footer (all pages) | Magodo office address: `9A Bankole Street, Magodo Phase 1 (Isheri)` |
 | about.html → Leadership | Three `[Name]` / `[Role]` cards (MD is filled in) |
 | aremu.html → FAQ | Meaning of the name Àrẹ̀mú |
 | Footer → Follow, Privacy policy, Terms, Cookie settings | Real links (they currently point to `#top`) |
