@@ -11,8 +11,8 @@ window.HDS_CONFIG = {
    *   'https://api.honeytreatdigital.com/leads'  (your own backend)
    *   a webhook URL from your CRM that creates a lead
    * Leave empty to open the visitor's email app, addressed to formEmail. */
-  formEndpoint: '',
-  formEmail: 'hello@honeytreatdigital.com',
+  formEndpoint: 'https://formspree.io/f/xzegzyon',
+  formEmail: 'contact@honeytreatdigital.com',
 
   /* ---- Live prices (pricing.html) ----
    * URL that returns current prices as JSON. Point this at your CRM's price

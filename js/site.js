@@ -123,8 +123,11 @@
       a.href = 'https://wa.me/' + wa + (C.whatsappMessage ? '?text=' + encodeURIComponent(C.whatsappMessage) : '');
       a.target = '_blank';
       a.rel = 'noopener';
+    } else if (document.getElementById('project-form')) {
+      /* No number yet: on the contact page, hide the WhatsApp card rather than link to the same page */
+      a.style.display = 'none';
     } else {
-      a.href = 'contact.html';
+      a.href = 'contact.html#project-form';
     }
   });
 
@@ -192,6 +195,7 @@
         .map(function (c) { return c.textContent.trim(); });
       data.page = location.href;
       data.submittedAt = new Date().toISOString();
+      data._subject = 'New project request from ' + (data.company || data.name || 'the website');
 
       if (C.formEndpoint) {
         submitBtn.classList.add('btn-loading');
@@ -213,6 +217,8 @@
           'Email: ' + (data.email || ''),
           'Phone / WhatsApp: ' + (data.phone || ''),
           'Interested in: ' + (data.interests.join(', ') || 'Not specified'),
+          'Agreed to be contacted: ' + (data.contact_consent === 'yes' ? 'Yes' : 'No'),
+          'Acknowledged privacy notice: ' + (data.privacy_acknowledgement === 'yes' ? 'Yes' : 'No'),
           '',
           data.msg || ''
         ];
