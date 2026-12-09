@@ -217,8 +217,7 @@
           'Email: ' + (data.email || ''),
           'Phone / WhatsApp: ' + (data.phone || ''),
           'Interested in: ' + (data.interests.join(', ') || 'Not specified'),
-          'Agreed to be contacted: ' + (data.contact_consent === 'yes' ? 'Yes' : 'No'),
-          'Acknowledged privacy notice: ' + (data.privacy_acknowledgement === 'yes' ? 'Yes' : 'No'),
+          'Agreed to the privacy policy: ' + (data.consent === 'yes' ? 'Yes' : 'No'),
           '',
           data.msg || ''
         ];

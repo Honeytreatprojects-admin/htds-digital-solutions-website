@@ -16,12 +16,19 @@ about.html          About us (Company)
 contact.html        Contact / Start a project form
 pricing.html        Pricing (prices load from the CRM)
 404.html            "Page not found" page
-css/site.css        All styles and animations
+css/site.css        All styles and animations (edit this, then run tools/minify.py)
+css/site.min.css    Minified copy the pages load (made by tools/minify.py)
+css/fonts.css       Inter and Montserrat, hosted in assets/fonts/
 js/config.js        ← The only file you need to edit (form, prices, WhatsApp)
-js/site.js          Menus, tabs, FAQs, counters, form and price loading
+js/site.js          Menus, tabs, FAQs, counters, form and price loading (edit this, then run tools/minify.py)
+js/site.min.js      Minified copy the pages load (made by tools/minify.py)
+tools/minify.py     Makes the .min files: python3 tools/minify.py
+_headers            Netlify security headers (content security policy and others)
 assets/logo.svg     HDS logo (also used as the favicon)
 prices.sample.json  Example of the price feed format
 robots.txt
+sitemap.xml
+privacy.html, terms.html
 ```
 
 ## Put it online
@@ -48,7 +55,8 @@ If `formEndpoint` is empty, the form opens the visitor's email app with the requ
 addressed to `formEmail`.
 
 ### 2. Live prices from the CRM
-Set `pricesEndpoint` to a URL that returns JSON in this shape (see `prices.sample.json`):
+Set `pricesEndpoint` to a URL that returns JSON in this shape (see `prices.sample.json`).
+Also add that address to `connect-src` in `_headers`, or the browser will block it:
 
 ```json
 { "qwikcare.starter": 25000, "qwikcare.business": { "price": 60000, "unit": "/ month" } }
@@ -86,7 +94,9 @@ so if you change them, change all nine pages (search and replace works well).
 
 ## Notes
 
-- Fonts: Montserrat (headings) and Inter (body), loaded from Google Fonts.
+- Fonts: Montserrat (headings) and Inter (body), hosted on the site itself (`css/fonts.css`, `assets/fonts/`), so no request goes to Google.
+- After editing `css/site.css` or `js/site.js`, run `python3 tools/minify.py` and commit the `.min` files too, or the change will not show.
+- Security headers live in `_headers`. Any new outside service (analytics, price feed) must be added to the content security policy there.
 - Animations switch off automatically for visitors who set "reduce motion" on their device.
 - Scroll-reveal effects use CSS scroll timelines. In browsers without them (currently Safari and
   Firefox), sections simply appear normally.

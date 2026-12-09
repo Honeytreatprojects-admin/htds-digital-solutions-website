@@ -22,6 +22,7 @@ window.HDS_CONFIG = {
    *     "qwikcare.business": { "price": 60000, "unit": "/ month" }, ... }
    * Keys: qwikcare | surdrive | myhoneytreat | aremu  +  .starter | .business
    * Leave empty to show "Ask for a quote" on every plan. */
+  /* If you set this, also add its address to connect-src in the _headers file. */
   pricesEndpoint: '',
 
   /* Optional: turn your CRM's own response into the shape above, e.g.
